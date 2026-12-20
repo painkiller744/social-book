@@ -1,0 +1,6 @@
+import React from 'react';
+import {useDispatch,useSelector} from 'react-redux';
+import {addComment,deleteComment,deletePost} from '../features/posts/postsSlice';
+import {toggleComments,openEditor,forgetPost} from '../app/uiSlice';
+import EntryForm from './EntryForm';
+export default function PostCard({post}){const dispatch=useDispatch();const expanded=useSelector(s=>!!s.ui.expanded[post.id]);return <article className="panel post"><p>{post.text}</p><hr/>{expanded?<section className="comments"><EntryForm placeholder="Новый комментарий ..." onAdd={text=>dispatch(addComment(post.id,text))}/>{post.comments.map(c=><div className="comment" key={c.id}><span>{c.text}</span><button className="danger" onClick={()=>dispatch(deleteComment({postId:post.id,id:c.id}))}>Удалить</button></div>)}<button onClick={()=>dispatch(toggleComments(post.id))}>Спрятать</button></section>:<div className="actions"><button onClick={()=>dispatch(toggleComments(post.id))}>Комментарии</button><small>Количество комментарий - {post.comments.length}</small><button onClick={()=>dispatch(openEditor(post.id))}>Изменить</button><button className="danger" onClick={()=>{dispatch(deletePost(post.id));dispatch(forgetPost(post.id));}}>Удалить</button></div>}</article>}
